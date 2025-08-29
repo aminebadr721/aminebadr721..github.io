@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Templates & Themes Showcase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2a6d;
+            --dark: #0c0c1d;
+            --darker: #050510;
+            --light: #f1f1f1;
+            --accent: #00deff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .description {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .template-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transform: translateY(0);
+            position: relative;
+            height: 350px;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 42, 109, 0.3);
+        }
+        
+        .template-img {
+            height: 200px;
+            background: linear-gradient(45deg, rgba(255, 42, 109, 0.2), rgba(0, 222, 255, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .template-img i {
+            font-size: 4rem;
+            color: var(--primary);
+            z-index: 2;
+        }
+        
+        .template-content {
+            padding: 1.5rem;
+        }
+        
+        .template-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .template-content p {
+            color: #aaa;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .template-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(45deg, var(--primary), #ff5c8d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(255, 42, 109, 0.3);
+        }
+        
+        .features {
+            background: rgba(5, 5, 16, 0.5);
+            padding: 5rem 0;
+            margin: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .feature h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .cta {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(45deg, var(--accent), #00c4ff);
+            box-shadow: 0 10px 20px rgba(0, 222, 255, 0.3);
+        }
+        
+        .btn-large:hover {
+            box-shadow: 0 15px 25px rgba(0, 222, 255, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            background: var(--darker);
+            margin-top: 4rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .social-links li {
+            margin: 0 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .template-card {
+                height: auto;
+            }
+        }
+        
+        /* 3D Effects */
+        .cube {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 15s infinite linear;
+            margin: 0 auto;
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 42, 109, 0.8), rgba(0, 222, 255, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .cube-face.front { transform: translateZ(50px); }
+        .cube-face.back { transform: rotateY(180deg) translateZ(50px); }
+        .cube-face.right { transform: rotateY(90deg) translateZ(50px); }
+        .cube-face.left { transform: rotateY(-90deg) translateZ(50px); }
+        .cube-face.top { transform: rotateX(90deg) translateZ(50px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(50px); }
+        
+        @keyframes rotate {
+            from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+        
+        /* Demo request form */
+        .demo-request {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem auto;
+            max-width: 500px;
+        }
+        
+        .demo-request h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #aaa;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">3D SHOWCASE</div>
+            <div class="tagline">Premium 3D Templates & Themes</div>
+            <h1>Immersive 3D Templates Collection</h1>
+            <p class="description">Explore our premium collection of 3D-enhanced HTML templates and themes. Each template is carefully crafted with attention to detail, performance, and modern design trends.</p>
+            
+            <div class="cube">
+                <div class="cube-face front"><i class="fas fa-cube"></i></div>
+                <div class="cube-face back"><i class="fas fa-code"></i></div>
+                <div class="cube-face right"><i class="fas fa-paint-brush"></i></div>
+                <div class="cube-face left"><i class="fas fa-mobile-alt"></i></div>
+                <div class="cube-face top"><i class="fas fa-desktop"></i></div>
+                <div class="cube-face bottom"><i class="fas fa-rocket"></i></div>
+            </div>
+        </header>
+        
+        <section class="showcase">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent);">Featured Templates</h2>
+            <div class="showcase-grid">
+                <div class="template-card">
+                    <div class="template-img">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="template-content">
+                        <h3>Nexus Portfolio</h3>
+                        <p>Modern portfolio template with 3D elements and smooth animations. Perfect for designers and developers.</p>
+                        <div class="template-meta">
+                            <span class="price">$29</span>
+                            <a href="#" class="btn">View Demo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-img">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="template-content">
+                        <h3>EcomVista</h3>
+                        <p>3D enhanced e-commerce template with product visualization and immersive shopping experience.</p>
+                        <div class="template-meta">
+                            <span class="price">$39</span>
+                            <a href="#" class="btn">View Demo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-img">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="template-content">
+                        <h3>StartupPro</h3>
+                        <p>Launch your startup in style with this 3D landing page template designed for conversions.</p>
+                        <div class="template-meta">
+                            <span class="price">$35</span>
+                            <a href="#" class="btn">View Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="features">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent);">Why Choose Our Templates</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-cube"></i>
+                    <h3>Immersive 3D</h3>
+                    <p>Stunning 3D elements powered by Three.js and CSS3</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Modern Design</h3>
+                    <p>Clean, contemporary designs with dark mode aesthetics</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>High Performance</h3>
+                    <p>Optimized for fast loading and smooth animations</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Fully Responsive</h3>
+                    <p>Perfectly adapts to all screen sizes and devices</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="demo-request">
+            <h3>Request a Custom Demo</h3>
+            <form>
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Tell us about your project"></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%">Send Request</button>
+            </form>
+        </div>
+        
+        <section class="cta">
+            <h2>Ready to Elevate Your Projects?</h2>
+            <p>Browse our complete collection of premium 3D templates and themes to find the perfect fit for your next project.</p>
+            <a href="#" class="btn btn-large">View All Templates</a>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Connect with us:</p>
+            <ul class="social-links">
+                <li><a href="#"><i class="fab fa-dribbble"></i></a></li>
+                <li><a href="#"><i class="fab fa-behance"></i></a></li>
+                <li><a href="#"><i class="fab fa-github"></i></a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+            </ul>
+            <p>&copy; 2023 3D Templates Showcase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for template cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.template-card');
+            
+            cards.forEach((card, index) => {
+                // Add delay based on index for staggered animation
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            // Animate features on scroll
+            const features = document.querySelectorAll('.feature');
+            
+            window.addEventListener('scroll', () => {
+                const triggerBottom = window.innerHeight * 0.8;
+                
+                features.forEach(feature => {
+                    const featureTop = feature.getBoundingClientRect().top;
+                    
+                    if (featureTop < triggerBottom) {
+                        feature.style.opacity = 1;
+                        feature.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            // Initially hide features for animation
+            features.forEach(feature => {
+                feature.style.opacity = 0;
+                feature.style.transform = 'translateY(20px)';
+                feature.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Trigger scroll event once to check initial position
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
